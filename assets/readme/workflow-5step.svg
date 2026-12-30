@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="372" viewBox="0 0 1200 372"
+     role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="title">交互盲测的五步闭环</title>
+  <desc id="desc">先固定条件和轮次，零上下文封存首帧，再按预算操作。独立复现后才对照参考图并用脚本核验，最后给出删、藏、降权、保留建议和四维评分。改版后在剩余轮次内同条件复测。</desc>
+  <rect x="1.5" y="1.5" width="1197" height="369" rx="27" fill="#2B3654" stroke="#6B79A3" stroke-width="3"/>
+  <g fill="none" stroke="#F7F3EA" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <g id="conditions" transform="translate(144 88)">
+      <rect x="-41" y="-32" width="82" height="72" rx="9"/>
+      <path d="M-41 -11H41 M-22 -42V-23 M22 -42V-23"/>
+      <path d="M-17 13l11 11 23-24" stroke="#F0C77D" stroke-width="7"/>
+    </g>
+    <g id="first-glance" transform="translate(372 88)">
+      <path d="M-30 -37h-16v16 M30 -37h16v16 M-30 37h-16v-16 M30 37h16v-16"/>
+      <path d="M-39 0Q0 -49 39 0Q0 49 -39 0Z"/>
+      <circle r="12" fill="#F0C77D" stroke="none"/>
+    </g>
+    <g id="budget" transform="translate(600 88)">
+      <path d="M-10 -42H10 M0 -42v10 M27 -21l8 -8 M0 -18V4l-14 10"/>
+      <path d="M2 40a36 36 0 1 1 34-41"/>
+      <path d="M12 9l37 12-15 6-7 16z" stroke="#F0C77D" fill="#F0C77D"/>
+    </g>
+    <g id="verify" transform="translate(828 88)">
+      <circle cx="-8" cy="-6" r="33"/>
+      <path d="M16 18l24 23" stroke-width="9"/>
+      <path d="M-24 -5l10 10L7 -17" stroke="#F0C77D" stroke-width="6"/>
+    </g>
+    <g id="prescription" transform="translate(1056 88)">
+      <path d="M3 -36h-42v77h66V18 M-25 -16h18 M-25 0h9 M-25 22h7"/>
+      <path d="M-4 21l3-17 39-39q4-4 8 0l6 6q4 4 0 8L13 18z M30 -26l14 14" stroke="#F0C77D"/>
+    </g>
+    <path d="M218 88h76l-12 -12m12 12-12 12 M446 88h76l-12 -12m12 12-12 12
+             M674 88h76l-12 -12m12 12-12 12 M902 88h76l-12 -12m12 12-12 12"
+          stroke="#A7B3CF" stroke-width="4"/>
+    <path d="M1056 265v16q0 30-30 30H797 M403 311H174q-30 0-30-30v-16l-12 13m12-13 12 13"
+          stroke="#E3B86D" stroke-width="4"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="39" font-weight="700" fill="#F7F3EA">
+      <text x="144" y="192">定好轮次</text>
+      <text x="372" y="192">封存首帧</text>
+      <text x="600" y="192">按预算操作</text>
+      <text x="828" y="192">独立复现</text>
+      <text x="1056" y="192">开出处方</text>
+    </g>
+    <g font-size="31" fill="#D6DDF1">
+      <text x="144" y="237">默认 2 轮</text>
+      <text x="372" y="237">不提示任务</text>
+      <text x="600" y="237">记录每一步</text>
+      <text x="828" y="237">对标、查日志</text>
+      <text x="1056" y="237">四维共 8 分</text>
+    </g>
+    <text x="600" y="323" font-size="33" font-weight="600" fill="#F0C77D">改版后按相同条件复测</text>
+  </g>
+</svg>

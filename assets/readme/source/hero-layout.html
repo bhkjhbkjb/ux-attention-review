@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>ux-attention-review · 头图</title>
+<!-- In Chromium, capture the 1600 × 472 main element at 1× with a transparent background. -->
+<style>
+  body { margin: 0 }
+  main { position: relative; width: 1600px; height: 472px; overflow: hidden;
+         background: #f7f3ea; border-radius: 36px; color: #2b3654 }
+  /* The original portrait is printed on ivory. Blend just its paper margins. */
+  img { position: absolute; left: 47px; top: 19px; width: 437px;
+        clip-path: inset(0 0 0 0 round 76px);
+        mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent),
+                    linear-gradient(transparent, black 2%, black 97%, transparent);
+        mask-composite: intersect; filter: url(#match-paper) }
+  svg { position: absolute; inset: 0; width: 100%; height: 100% }
+  .name { font: bold 53px Consolas, monospace; letter-spacing: -1px }
+  .title { font: 850 130px "Noto Serif SC", "Songti SC", serif }
+  .methods { font: 600 39px "Noto Sans SC", "Microsoft YaHei", sans-serif }
+  .scale { font: bold 38px Consolas, monospace }
+</style>
+<main>
+  <img src="hero-subject.png" alt="背着麦黄书包的圆镜男孩回头看向问题">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 472" fill="currentColor">
+    <title>ux-attention-review</title>
+    <desc>把首屏缩到约 40% 宽，看看第一眼的焦点在哪里。</desc>
+    <defs>
+      <filter id="match-paper" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="0.992"/>
+          <feFuncG type="linear" slope="1.0083"/>
+          <feFuncB type="linear" slope="1.0174"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+    <g id="focus" fill="none" stroke="#58678d" stroke-linecap="round" stroke-width="6">
+      <path d="M101 55H60v41 M430 55h41v41 M60 290v41h41 M471 290v41h-41"/>
+    </g>
+    <text class="name" x="525" y="115" fill="#465779">ux-attention-review</text>
+    <g id="width-scale" transform="translate(1108 98)">
+      <path d="M0 0h420 M0 -13V13 M42 -8V8 M84 -8V8 M126 -8V8 M210 -12V12
+               M252 -8V8 M294 -8V8 M336 -8V8 M378 -8V8 M420 -13V13"
+            stroke="#8992a7" stroke-width="3"/>
+      <path d="M0 0h168" stroke="#c5a05c" stroke-width="7"/>
+      <path d="M159 -10h18l-9 15z" fill="#c84b31"/>
+      <text class="scale" x="168" y="-20" fill="#b84028" text-anchor="middle">40%</text>
+    </g>
+    <text class="title" x="520" y="277">第一眼，看哪里？</text>
+    <path d="M523 313Q675 288 910 301Q745 302 540 323Z M605 326Q718 305 858 309Q691 319 605 326"
+          fill="#c84b31"/>
+    <text class="methods" x="527" y="408">零上下文首帧盲测<tspan fill="#a87a31"> · </tspan>顶级产品减法标尺<tspan fill="#a87a31"> · </tspan>删藏降权处方</text>
+    <rect x="1.5" y="1.5" width="1597" height="469" rx="35" fill="none" stroke="#58678d" stroke-opacity=".24" stroke-width="3"/>
+  </svg>
+</main>
+</html>
