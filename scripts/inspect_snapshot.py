@@ -384,6 +384,30 @@ def cmd_check_findings(path: Path) -> dict[str, Any]:
     if not isinstance(data.get("open_human_questions"), list) or not data.get("open_human_questions"):
         issues.append("Include at least one item in open_human_questions")
 
+    round_num = data.get("round")
+    round_cap = data.get("round_cap")
+    if round_cap is not None:
+        if not isinstance(round_cap, int) or isinstance(round_cap, bool) or not (1 <= round_cap <= 4):
+            issues.append(f"Invalid round_cap '{round_cap}', expected integer 1..4")
+    if round_num is not None:
+        if not isinstance(round_num, int) or isinstance(round_num, bool) or round_num < 1:
+            issues.append(f"Invalid round '{round_num}', expected positive integer")
+        elif isinstance(round_cap, int) and not isinstance(round_cap, bool) and round_num > round_cap:
+            issues.append(f"Round exceeded cap: {round_num} > {round_cap}")
+
+    rubric = data.get("rubric_score")
+    if rubric is not None:
+        if not isinstance(rubric, dict):
+            issues.append("'rubric_score' must be an object")
+        else:
+            dims = ("single_focus", "deweight_breathing", "task_disclosure", "signal_honesty")
+            for dim in dims:
+                val = rubric.get(dim)
+                if val is None or val == "untested":
+                    continue
+                if not isinstance(val, int) or isinstance(val, bool) or not (0 <= val <= 2):
+                    issues.append(f"Invalid rubric_score.{dim} '{val}', expected 0..2 or 'untested'")
+
     return {
         "ok": len(issues) == 0,
         "file": str(path),

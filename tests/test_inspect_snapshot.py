@@ -148,6 +148,37 @@ class TestInspectSnapshot(unittest.TestCase):
             p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
             self.assertFalse(mod.cmd_check_findings(p)["ok"])
 
+    def test_check_findings_enforces_round_cap_and_rubric_score(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "findings_v3.json"
+            payload = {
+                "mode": "static_only",
+                "round": 2,
+                "round_cap": 2,
+                "rubric_score": {
+                    "single_focus": 2,
+                    "deweight_breathing": 2,
+                    "task_disclosure": "untested",
+                    "signal_honesty": 2,
+                    "scored": 6,
+                    "denominator": 6,
+                },
+                "validity_disclaimer": "合成静态走查仅作初筛，不替代真人眼动或点击测试。",
+                "findings": [],
+                "open_human_questions": ["需在真机确认单手可达性"],
+            }
+            p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            self.assertTrue(mod.cmd_check_findings(p)["ok"])
+
+            payload["round_cap"] = 6
+            payload["rubric_score"]["single_focus"] = 3
+            p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            res = mod.cmd_check_findings(p)
+            self.assertFalse(res["ok"])
+            joined = " ".join(res["issues"])
+            self.assertIn("round_cap", joined)
+            self.assertIn("single_focus", joined)
+
 
 if __name__ == "__main__":
     unittest.main()
